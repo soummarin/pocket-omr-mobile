@@ -2,7 +2,7 @@
 
 **The teacher's tool in the classroom: pick an exam, photograph the students' answer sheets, and see every grade a few seconds later.**
 
-A Flutter app for **Pocket OMR**, a system that grades multiple-choice exams from smartphone photos. The app captures the sheets; the [backend](https://github.com/Inesaini/pocket-omr-backend) reads the bubbles and each student's handwritten name.
+A Flutter app for **Pocket OMR**, a system that grades multiple-choice exams from smartphone photos. The app captures the sheets; the [backend](https://github.com/soummarin/pocket-omr-backend) reads the bubbles and each student's handwritten name.
 
 ## Highlights
 
@@ -14,17 +14,9 @@ A Flutter app for **Pocket OMR**, a system that grades multiple-choice exams fro
 
 **Stack:** Flutter · Dart · Provider · Dio · camera · file_picker · permission_handler · image_picker · shared_preferences
 
-## My contribution
+## My role
 
-I built this entire mobile app: authentication, the home, exam list, camera, results,
-history and profile screens, the upload and retry flow, and the networking layer that
-connects it to the backend.
-
-Beyond this repository, I built the whole
-[backend](https://github.com/Inesaini/pocket-omr-backend), including the student list
-feature, improved the web frontend (API integration, student list, grid and correction
-sheets, Excel export of grades), and contributed to the handwritten name recognition model
-and the sheet segmentation pipeline.
+Co-developed an end-to-end MCQ grading system, contributing across the FastAPI backend, the React and Flutter interfaces, and the computer vision models. For the models, I contributed to training and comparing them.
 
 ## Features
 
@@ -89,7 +81,7 @@ sequenceDiagram
 
 ## Run it
 
-Requires **Dart SDK `^3.11.1`** (Flutter `>=3.38.4` per `pubspec.lock`) and the [backend](https://github.com/Inesaini/pocket-omr-backend) running on port 8000.
+Requires **Dart SDK `^3.11.1`** (Flutter `>=3.38.4` per `pubspec.lock`) and the [backend](https://github.com/soummarin/pocket-omr-backend) running on port 8000.
 
 ```bash
 flutter pub get
@@ -226,11 +218,10 @@ flutter build apk / ios / web                # release builds
 
 ## About the project
 
-Pocket OMR was built as a pluridisciplinary project at the École Supérieure en Informatique
-de Sidi Bel Abbès (2025/2026) by a team of six, supervised by Pr. Oussama Serhane. The
-system has three parts:
+Pocket OMR was built at the École Supérieure en Informatique de Sidi Bel Abbès (2025/2026).
+The system has three parts:
 
-- **Backend:** FastAPI service with the grading pipeline (OpenCV segmentation, YOLOv8 and
+- **[Backend](https://github.com/soummarin/pocket-omr-backend):** FastAPI service with the grading pipeline (OpenCV segmentation, YOLOv8 and
   CNN models for bubbles, a CNN for handwritten names)
-- **Web app:** React + Vite, for teachers to create exams, print sheets and export grades
+- **[Web app](https://github.com/soummarin/pocket-omr-frontend):** React + Vite, for teachers to create exams, print sheets and export grades
 - **Mobile app** (this repository): on-site capture and result review
